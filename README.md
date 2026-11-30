@@ -13,7 +13,7 @@
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-0B0B0F?style=flat-square&labelColor=0B0B0F&color=C26C77">
 </p>
 
-<p align="center"><a href="#why-client-native"><b>Why Client-Native?</b></a> · <a href="#features"><b>Features</b></a> · <a href="#quick-start"><b>Quick Start</b></a> · <a href="#privacy--security"><b>Privacy</b></a> · <a href="https://github.com/akelabs/antigravity-pulse/releases/latest"><b>Download</b></a><br><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></sub></p>
+<p align="center"><a href="#why-client-native"><b>Why Client-Native?</b></a> · <a href="#features"><b>Features</b></a> · <a href="#quick-start"><b>Quick Start</b></a> · <a href="SKILL.md"><b>AI One-Click Skill</b></a> · <a href="#privacy--security"><b>Privacy</b></a> · <a href="https://github.com/akelabs/antigravity-pulse/releases/latest"><b>Download</b></a><br><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></sub></p>
 
 <p align="center">
   <img src="assets/demo-preview.gif" alt="Antigravity Pulse demo" width="88%">
@@ -34,12 +34,12 @@ Other context monitors typically rely on **external background daemons** — spi
 | **Context Ceiling & Models** | Hardcoded model allowlists or delayed log heuristics | **Zero-hardcode dynamic names & ceilings** (`80k` / `256k` / `512k` / `840k` / `1M+`) with per-model memory |
 | **Multi-Window, Swarm & Cloud** | Prone to pane / subagent cross-talk; breaks in Remote / Web | **Per-pane & Swarm/subagent isolation** across Local, Remote Agent & Browser Web |
 | **UI Integration** | Plain text tucked into the legacy bottom status bar | **Native `.agy-composer-footer` capsule** right beside `Turbo` |
-| **Updates & Recovery** | Daemon lifecycle management & broken state after upgrades | **1s `Reload Window` hot-reload**, `< 5ms` health check & `.orig.bak` 1-line restore |
+| **Updates & Recovery** | Daemon lifecycle & shortcut maintenance; breaks on upgrades | **`< 5ms` health check + `--ensure` SHA-256 self-heal** & `.orig.bak` 1-line restore |
 
 1. **Zero-Hardcode Dynamic Models, Real-Time Ceilings & Auto-Learned Memory**: Reads model display names and server-enforced compaction ceilings directly from Antigravity's native `GeneratorMetadata` and live `GetUserStatus` catalog (`clientModelConfigs` / `groupedModels`) — automatically supporting newly released models (such as Gemini 4 Neon, Carbon, Hydrogen, or future models) without hardcoded allowlists. Local sessions auto-learn each model's observed real ceiling (`512k`, `840k`, `1M+`) so fresh 0-step chats start accurate; cloud/web sessions start at `256k` and **automatically unlock & remember `512k` / `1M`** once live usage crosses the old ceiling without compacting — with shadow sub-models filtered out and **0 repeated requests while idle**.
 2. **True Multi-Window, Swarm Subagent & Local / Cloud / Web Isolation**: Every chat pane isolates its own conversation ID from its React Fiber tree, and **Swarm / subagent sessions strictly lock onto their own executed model, ceiling, and 5h quota pool** instead of inheriting the parent composer's global model selector — preventing cross-talk across **Windows & macOS (Apple Silicon & Intel) desktop clients**, **Remote Agent cloud workspaces**, and the **Browser Web client**.
 3. **Official Restraint & Pure-DOM Security**: Inherits the composer footer's native UI sans-serif font (`tabular-nums`), `6px` corner radius, and Light/Dark `shadow-md` elevation with a 3-tier muted Morandi capsule — rendered with **zero `innerHTML`** for strict CSP / Trusted Types safety.
-4. **1-Second Hot-Reload & `< 5ms` Self-Healing**: Automatically preserves a clean `.orig.bak` archive backup on first injection (`~20ms` atomic patch). Routine updates take effect in ~1 second via `Developer: Reload Window`, health checks finish in `< 5ms`, and a single command restores the original bundle cleanly.
+4. **`< 5ms` Health Check, Fingerprint Self-Heal & 1-Line Restore**: Automatically preserves a clean `.orig.bak` archive backup on first injection (`~20ms` atomic patch). Embedded version & SHA-256 fingerprint checks let `--check` finish in `< 5ms`, `--ensure` self-heal only when overwritten or outdated (skipping restarts when already up to date), and a single command restore the original bundle cleanly.
 
 ---
 
@@ -47,7 +47,7 @@ Other context monitors typically rely on **external background daemons** — spi
 
 - **Native Composer-Bar Layout**: `⚡ XX tok/s` ➔ `Morandi Runway Capsule (31k/256k, 12.1%)` ➔ `Turbo` inside `.agy-composer-footer` — no squinting at tiny status-bar text.
 - **Official `Turbo` Popover Aesthetics**: Zero emojis, inherited UI sans-serif with `tabular-nums`, `500/400` font weights, `6px` radius, Tailwind `shadow-md`, and instant Light/Dark theme adaptation.
-- **True End-to-End `tok/s` & Compaction Tracking**: Measures full output tokens (thinking + response) over real generation wall time, plus character-level live delta estimation between snapshots and dual-threshold compaction detection (`>5,000` tokens & `>= 25%` drop to ignore routine thinking/ephemeral-tab fluctuations) across both automatic compaction and manual `/compact` (Undo-immune, auto-clearing as new turns grow so subsequent `>= 85%` warnings are never masked).
+- **True End-to-End `tok/s` & Instant `/compact` Checkpoint Feedback**: Measures full output tokens (thinking + response) over real generation wall time, plus character-level live delta estimation between snapshots; explicitly handles manual `/compact` and automatic `CHECKPOINT` steps so the active baseline drops immediately after compaction (auto-calibrating on the next real snapshot without losing `512k+` remote unlocked ceilings), alongside dual-threshold anti-noise filtering (`>5,000` tokens & `>= 25%` drop), Undo immunity, and automatic clearing so subsequent `>= 85%` warnings are never masked.
 - **5-Hour Quota Pool & Reset Countdown**: Accurately decodes Protobuf `Timestamp` objects and shared `gemini` / `premium` 5h quota pools (`Resets in 2h 40m`) with strict cross-pool isolation.
 - **Near-Compaction Warning**: When context usage reaches `>= 85%`, the popover shows a quiet warning before automatic compaction kicks in.
 - **1-Click `EN` ⇄ `中文` Toggle**: Follows your system language on first run, and clicking the capsule switches popover language anytime (your choice is remembered).
@@ -62,6 +62,29 @@ Other context monitors typically rely on **external background daemons** — spi
 ---
 
 ## Quick Start
+
+> **AI One-Click Setup (Recommended)**: This repository includes a root **[`SKILL.md`](SKILL.md)** contract. Drop this repo URL into Antigravity / Claude Code / Codex and ask **"Install Antigravity Pulse"** (or **"Export the zero-patch web version only"** / **"Check and update Antigravity Pulse"**) — the agent detects your OS/arch, asks before restarting, and handles setup cleanly.
+>
+> **Prefer not to modify desktop `app.asar`?** Start with the **Zero-Patch Browser Web Client** right below — zero binary changes, works on Windows / macOS / Linux.
+
+### 0. Zero-Patch Browser Web Client (Chrome / Edge / Tampermonkey)
+
+If you use Antigravity in the browser — or want to try the full experience with **zero changes to desktop `app.asar`** — export the browser adapters to `~/.gemini/tools/antigravity-pulse-web/` (`%USERPROFILE%\.gemini\tools\antigravity-pulse-web\` on Windows; desktop installs also export this automatically):
+
+- **Windows (PowerShell)**:
+  ```powershell
+  $s = "$env:TEMP\agy-pulse-setup.ps1"; Invoke-WebRequest "https://github.com/akelabs/antigravity-pulse/releases/latest/download/setup.ps1" -OutFile $s -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File "$s" -Action web; Remove-Item $s -ErrorAction SilentlyContinue
+  ```
+- **macOS / Linux (Terminal)**:
+  ```bash
+  s="$(mktemp -t agy-pulse.XXXXXX)" && curl -fsSL https://github.com/akelabs/antigravity-pulse/releases/latest/download/setup.sh -o "$s" && bash "$s" --web; rm -f "$s"
+  ```
+
+Then load either adapter:
+- **Chrome / Edge Extension (Recommended)**: open `chrome://extensions/` (or `edge://extensions/`), enable **Developer mode**, click **Load unpacked**, and select the `antigravity-pulse-web` folder.
+- **Tampermonkey**: Install `antigravity-pulse.user.js` from that folder into Tampermonkey. The userscript runs on Google-hosted Antigravity pages only; for a web client served from `localhost` / `127.0.0.1`, use the extension.
+
+> **Zero Noise Guarantee**: On non-Antigravity pages (Gmail, Google Search, Docs, YouTube, Cloud Console, or unrelated `localhost` apps), the script exits immediately without hooking `fetch` or running background timers.
 
 ### 1. Desktop Client (Windows)
 
@@ -103,7 +126,7 @@ node "$HOME\.gemini\tools\install-context-capsule.js" --check    # status
 s="$(mktemp -t agy-pulse.XXXXXX)" && curl -fsSL https://github.com/akelabs/antigravity-pulse/releases/latest/download/setup.sh -o "$s" && bash "$s" --arch arm64; rm -f "$s"
 ```
 
-> If `/Applications/Antigravity.app` requires administrator write permission, Terminal will prompt for your macOS login password (`sudo`). Append `--confirm` if you want a confirmation prompt before closing Antigravity. For routine payload updates later, press `Cmd+Shift+P` and run `Developer: Reload Window` to hot-reload in ~1 second without restarting the app.
+> If `/Applications/Antigravity.app` requires administrator write permission, Terminal will prompt for your macOS login password (`sudo`). Append `--confirm` if you want a confirmation prompt before closing Antigravity. After official client updates or payload upgrades, re-run the setup line or run `--ensure` locally for fingerprint-verified self-healing.
 
 Check status in `< 5ms` (useful after silent Antigravity client updates):
 
@@ -135,7 +158,7 @@ node ~/.gemini/tools/install-context-capsule.js --arch arm64 --check    # status
 s="$(mktemp -t agy-pulse.XXXXXX)" && curl -fsSL https://github.com/akelabs/antigravity-pulse/releases/latest/download/setup.sh -o "$s" && bash "$s" --arch intel; rm -f "$s"
 ```
 
-> If `/Applications/Antigravity.app` requires administrator write permission, Terminal will prompt for your macOS login password (`sudo`). Append `--confirm` if you want a confirmation prompt before closing Antigravity. For routine payload updates later, press `Cmd+Shift+P` and run `Developer: Reload Window` to hot-reload in ~1 second without restarting the app.
+> If `/Applications/Antigravity.app` requires administrator write permission, Terminal will prompt for your macOS login password (`sudo`). Append `--confirm` if you want a confirmation prompt before closing Antigravity. After official client updates or payload upgrades, re-run the setup line or run `--ensure` locally for fingerprint-verified self-healing.
 
 Check status in `< 5ms` (useful after silent Antigravity client updates):
 
@@ -159,16 +182,7 @@ node ~/.gemini/tools/install-context-capsule.js --arch intel --check    # status
 
 </details>
 
-### 4. Browser Web Client (Chrome / Edge / Tampermonkey)
-
-Every desktop setup run on Windows or macOS also writes the browser version to `~/.gemini/tools/antigravity-pulse-web/` (`%USERPROFILE%\.gemini\tools\antigravity-pulse-web\` on Windows). Only need the web version (including Linux)? Append `-Action web` on Windows, or on macOS / Linux run `bash setup.sh --web` (needs Node.js 18+ and exports to `~/.gemini/tools/antigravity-pulse-web/`).
-
-- **Chrome / Edge Extension (Recommended)**: open `chrome://extensions/` (or `edge://extensions/`), enable **Developer mode**, click **Load unpacked**, and select the `antigravity-pulse-web` folder.
-- **Tampermonkey**: Install `antigravity-pulse.user.js` from that folder into Tampermonkey. The userscript runs on Google-hosted Antigravity pages only; for a web client served from `localhost` / `127.0.0.1`, use the extension.
-
-> **Zero Noise Guarantee**: On non-Antigravity pages (Gmail, Google Search, Docs, YouTube, Cloud Console, or unrelated `localhost` apps), the script exits immediately without hooking `fetch` or running background timers.
-
-### 5. Uninstall & Full Recovery
+### 4. Uninstall & Full Recovery
 
 Restore the unpatched `app.asar` (and `Info.plist` on macOS) from `.orig.bak` backup — or strip the hook cleanly if no backup exists — clean up local Pulse files in `~/.gemini/tools/`, and restart Antigravity:
 
