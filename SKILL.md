@@ -1,6 +1,6 @@
 ---
 name: antigravity-pulse
-description: Install, check, update/self-heal, or uninstall Antigravity Pulse (AGY-Pulse) — client-native tok/s, context-capacity runway capsule, prompt cache hit ratio, and 5h quota countdown right beside Turbo in Google Antigravity 2.0 (Windows, macOS Apple Silicon/Intel desktop clients, and zero-patch Chrome/Edge/Tampermonkey web client). Use when the user asks to install, update, verify, or remove Antigravity Pulse / 能量胶囊.
+description: Install, check, update/self-heal, or uninstall Antigravity Pulse (AGY-Pulse) — client-native tok/s, context-capacity runway capsule, prompt cache hit ratio, session & Swarm official API USD cost, and 5h quota countdown right beside Turbo in Google Antigravity 2.0 (Windows, macOS Apple Silicon/Intel desktop clients, and zero-patch Chrome/Edge/Tampermonkey web client). Use when the user asks to install, update, verify, or remove Antigravity Pulse / 能量胶囊.
 ---
 
 # Antigravity Pulse (`AGY-Pulse`) — AI Deployment & Maintenance Skill
@@ -95,7 +95,7 @@ Replace `<arch>` with `arm64` (M1/M2/M3/M4) or `intel` (`x86_64`).
 1. Run `--check` (`-Action check`) and confirm `installed` + payload version & SHA-256 match.
 2. In the Antigravity composer footer (`.agy-composer-footer`), verify the native layout left-to-right beside `Turbo`:
    `⚡ XX tok/s` ➔ `Runway Capsule (used/limit, pct%)` ➔ `Turbo`.
-3. Hover the capsule to confirm the official-style popover shows model name, context breakdown, cache hit ratio, and 5h quota countdown; click the capsule to toggle `EN` ⇄ `中文`.
+3. Hover the capsule to confirm the official-style popover shows model name, context breakdown, cache hit ratio, session/Swarm official API USD cost estimate (with net cache savings), and 5h quota countdown; click the capsule to toggle `EN` ⇄ `中文`.
 4. After running `/compact`, confirm the capsule baseline drops immediately to the compacted summary size instead of staying stuck at the pre-compaction watermark.
 
 ## 4. License & Boundaries
