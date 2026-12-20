@@ -4,7 +4,7 @@
 
 <h1 align="center">Antigravity 能量胶囊</h1>
 
-<p align="center"><b>专为 Google Antigravity 2.0 打造的纯客户端原生底部栏实时监控。</b><br>在「极速（<code>Turbo</code>）」按钮旁实时显示 <code>tok/s</code>、上下文容量胶囊、Prompt 缓存命中率和 5 小时额度重置倒计时。<br><sub><b>0 外部常驻进程 · 0 本地代理端口 · 0 SQLite 数据库轮询</b></sub></p>
+<p align="center"><b>专为 Google Antigravity 2.0 打造的纯客户端原生底部栏实时监控。</b><br>在「极速（<code>Turbo</code>）」按钮旁实时显示 <code>tok/s</code>、上下文容量胶囊、Prompt 缓存命中率、单对话与蜂群官方 API 美元估值和 5 小时额度重置倒计时。<br><sub><b>0 外部常驻进程 · 0 本地代理端口 · 0 SQLite 数据库轮询</b></sub></p>
 
 <p align="center">
   <a href="https://github.com/akelabs/antigravity-pulse/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/akelabs/antigravity-pulse?style=flat-square&label=release&labelColor=0B0B0F&color=3B82F6"></a>
@@ -50,6 +50,7 @@
 - **原生底部栏融合排布**：从左到右依次为 `⚡ XX tok/s` ➔ `3A 莫兰迪跑道胶囊 (31k/256k, 12.1%)` ➔ `极速 (Turbo)`，无需低头去旧式状态栏找小字。
 - **1:1 对齐官方 `Turbo` 浮层质感**：全面剔除花哨 Emoji，标题 `500`／正文 `400` 字重与等宽数字对齐，实时自适应白天与黑夜模式。
 - **真实端到端 `tok/s` 与 `/compact` 即时压缩反馈**：完整统计输出 Tokens（含思考链与正文）除以真实生成耗时，结合快照间字符级流式增量估算；显式识别手动 `/compact` 与自动压缩检查点（`CHECKPOINT`），压缩完成瞬间即重置活跃水位基线、并在下一轮真实快照到达后自动校准，避免滞留压缩前高水位或误撤回云端 `512k+` 上限记忆；内置双阈值防误报（释放 `> 5,000` Tokens 且 `>= 25%`）、Undo 撤回免疫与自动退场机制，绝不遮挡后续 `>= 85%` 临界归档提醒。
+- **单对话与蜂群官方 API 美元估值（仅浮层展示、底栏零加宽）**：基于全量 `GeneratorMetadata` 与步骤级真实 Token 明细（未缓存输入、缓存读/写与输出含思考），按 Google / Anthropic 官方 API 标准单价（支持长上下文阶梯、Orchestrator 多模型混用独立计价与未知新模型估算兜底）实时换算本对话等值美元成本、分项明细与缓存净节省金额；桌面端本地主会话更会自动汇总名下蜂群（Swarm）与多层子 AI 开销（单点子 AI 页面仍各自独立计费），零无关历史扫描。
 - **精准 5 小时额度倒计时**：完整解析 Protobuf `Timestamp` 与共享配额池重置时间（如 `2h 40m 后重置`），严格隔离跨池额度。
 - **点击胶囊秒切中英双语**：首次使用自动跟随系统语言；之后轻点胶囊即可在 `中文` 与 `English` 间即时切换并记住选择，内置防回译标记，与客户端汉化环境完美兼容。
 
