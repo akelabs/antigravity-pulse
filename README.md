@@ -4,7 +4,7 @@
 
 <h1 align="center">Antigravity Pulse</h1>
 
-<p align="center"><b>100% client-native composer-bar telemetry for Google Antigravity 2.0.</b><br>Live <code>tok/s</code>, a context-capacity capsule, prompt cache hit ratio, and the 5-hour quota countdown — right beside <code>Turbo</code>.<br><sub><b>0 external background daemons · 0 local proxy ports · 0 SQLite database polling</b></sub></p>
+<p align="center"><b>100% client-native composer-bar telemetry for Google Antigravity 2.0.</b><br>Live <code>tok/s</code>, a context-capacity capsule, prompt cache hit ratio, session &amp; Swarm official API USD cost, and the 5-hour quota countdown — right beside <code>Turbo</code>.<br><sub><b>0 external background daemons · 0 local proxy ports · 0 SQLite database polling</b></sub></p>
 
 <p align="center">
   <a href="https://github.com/akelabs/antigravity-pulse/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/akelabs/antigravity-pulse?style=flat-square&label=release&labelColor=0B0B0F&color=3B82F6"></a>
@@ -48,6 +48,7 @@ Other context monitors typically rely on **external background daemons** — spi
 - **Native Composer-Bar Layout**: `⚡ XX tok/s` ➔ `Morandi Runway Capsule (31k/256k, 12.1%)` ➔ `Turbo` inside `.agy-composer-footer` — no squinting at tiny status-bar text.
 - **Official `Turbo` Popover Aesthetics**: Zero emojis, inherited UI sans-serif with `tabular-nums`, `500/400` font weights, `6px` radius, Tailwind `shadow-md`, and instant Light/Dark theme adaptation.
 - **True End-to-End `tok/s` & Instant `/compact` Checkpoint Feedback**: Measures full output tokens (thinking + response) over real generation wall time, plus character-level live delta estimation between snapshots; explicitly handles manual `/compact` and automatic `CHECKPOINT` steps so the active baseline drops immediately after compaction (auto-calibrating on the next real snapshot without losing `512k+` remote unlocked ceilings), alongside dual-threshold anti-noise filtering (`>5,000` tokens & `>= 25%` drop), Undo immunity, and automatic clearing so subsequent `>= 85%` warnings are never masked.
+- **Per-Session & Swarm Official API Cost Estimate (Popover-Only, Zero Composer Bloat)**: Converts the current conversation's cumulative uncached input, cache read/write, and output (including thinking) tokens from full `GeneratorMetadata` / step telemetry into official Google & Anthropic API USD equivalents — supporting multi-model Orchestrator pricing, long-context tiers, net cache savings, automatic desktop main-session roll-up of nested Swarm & subagent costs (while individual subagent panes stay isolated), and estimated fallbacks for future models with zero historical disk scanning.
 - **5-Hour Quota Pool & Reset Countdown**: Accurately decodes Protobuf `Timestamp` objects and shared `gemini` / `premium` 5h quota pools (`Resets in 2h 40m`) with strict cross-pool isolation.
 - **Near-Compaction Warning**: When context usage reaches `>= 85%`, the popover shows a quiet warning before automatic compaction kicks in.
 - **1-Click `EN` ⇄ `中文` Toggle**: Follows your system language on first run, and clicking the capsule switches popover language anytime (your choice is remembered).
